@@ -20,4 +20,9 @@ Add at least 5 requests of your own that get a 400 or 404 response.
 
 **Why does the order save the name and price again, and not only the menu item id?**
 
-Write your answer here.
+The order stores the menu item name and price as a snapshot of the purchased
+item at the time of checkout. Menu items may later be renamed, deleted, or
+priced differently, but an existing order should keep the details and total
+that the customer actually paid. The menu item id can still be retained as a
+reference to the product, while the copied name and price preserve order
+history.
