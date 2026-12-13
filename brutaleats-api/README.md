@@ -1,5 +1,56 @@
 # BrutalEats API
 
+## Project structure
+
+```text
+brutaleats-api/
+├── controllers/
+│   ├── couponController.js
+│   ├── driverController.js
+│   ├── menuItemController.js
+│   ├── orderController.js
+│   ├── restaurantController.js
+│   └── reviewController.js
+├── middleware/
+│   ├── errorHandler.js
+│   └── logger.js
+├── models/
+│   ├── Driver.js
+│   ├── MenuItem.js
+│   ├── Order.js
+│   ├── Restaurant.js
+│   └── Review.js
+├── postman/
+│   └── BrutalEats.postman_collection.json
+├── routes/
+│   ├── couponRoutes.js
+│   ├── driverRoutes.js
+│   ├── menuItemRoutes.js
+│   ├── orderRoutes.js
+│   ├── restaurantRoutes.js
+│   └── reviewRoutes.js
+├── seed/
+│   ├── data.json
+│   └── seed.js
+├── src/
+│   ├── components/
+│   ├── router/
+│   ├── services/
+│   ├── stores/
+│   ├── views/
+│   ├── App.vue
+│   └── main.js
+├── utils/
+│   └── AppError.js
+├── .gitignore
+├── .env.example
+├── index.html
+├── package.json
+├── README.md
+├── server.js
+└── vite.config.js
+```
+
 ## How to run
 
 1. Install the libraries: `npm install`
