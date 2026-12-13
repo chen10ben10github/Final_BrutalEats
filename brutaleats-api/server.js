@@ -2,11 +2,13 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import mongoose from 'mongoose';
+import couponRoutes from './routes/couponRoutes.js';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Middleware
+app.use('/api/coupons', couponRoutes);
 app.use(cors());
 app.use(express.json());
 // TODO: add your logger middleware
