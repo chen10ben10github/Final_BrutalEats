@@ -894,7 +894,7 @@
       ]
     },
     {
-      "name": "Error requests (add yours here)",
+      "name": "Error requests (needs the seed data)",
       "item": [
         {
           "name": "Example: the id is not valid (400)",
@@ -935,6 +935,354 @@
             "method": "GET",
             "header": [],
             "url": "{{baseUrl}}/api/restaurants/66a1f0c2a4b3c2d1e0f09999"
+          },
+          "response": []
+        },
+        {
+          "name": "Mine: wrong category filter (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('success is false, with an error message', () => { const body = pm.response.json(); pm.expect(body.success).to.eql(false); pm.expect(body.error).to.be.a('string'); });",
+                  "pm.test('Error message', () => pm.expect(pm.response.json().error).to.eql(\"Invalid category\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/restaurants?category=pizza"
+          },
+          "response": []
+        },
+        {
+          "name": "Mine: limit is too big (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('success is false, with an error message', () => { const body = pm.response.json(); pm.expect(body.success).to.eql(false); pm.expect(body.error).to.be.a('string'); });",
+                  "pm.test('Error message', () => pm.expect(pm.response.json().error).to.eql(\"Limit must be between 1 and 100\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/restaurants?limit=500"
+          },
+          "response": []
+        },
+        {
+          "name": "Mine: order from a closed restaurant (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('success is false, with an error message', () => { const body = pm.response.json(); pm.expect(body.success).to.eql(false); pm.expect(body.error).to.be.a('string'); });",
+                  "pm.test('Error message', () => pm.expect(pm.response.json().error).to.eql(\"Restaurant is closed\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Sokha\",\n  \"customerPhone\": \"098765432\",\n  \"restaurant\": \"66a1f0c2a4b3c2d1e0f00004\",\n  \"items\": [\n    {\n      \"menuItem\": \"66a1f0c2a4b3c2d1e0f00101\",\n      \"quantity\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Mine: quantity is not a whole number (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('success is false, with an error message', () => { const body = pm.response.json(); pm.expect(body.success).to.eql(false); pm.expect(body.error).to.be.a('string'); });",
+                  "pm.test('Error message', () => pm.expect(pm.response.json().error).to.eql(\"Quantity must be a whole number\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Sokha\",\n  \"customerPhone\": \"098765432\",\n  \"restaurant\": \"66a1f0c2a4b3c2d1e0f00001\",\n  \"items\": [\n    {\n      \"menuItem\": \"66a1f0c2a4b3c2d1e0f00101\",\n      \"quantity\": 1.5\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Mine: order an item that is not available (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('success is false, with an error message', () => { const body = pm.response.json(); pm.expect(body.success).to.eql(false); pm.expect(body.error).to.be.a('string'); });",
+                  "pm.test('Error message', () => pm.expect(pm.response.json().error).to.eql(\"Fish Amok is not available\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Sokha\",\n  \"customerPhone\": \"098765432\",\n  \"restaurant\": \"66a1f0c2a4b3c2d1e0f00001\",\n  \"items\": [\n    {\n      \"menuItem\": \"66a1f0c2a4b3c2d1e0f00103\",\n      \"quantity\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Mine: delivered back to pending (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('success is false, with an error message', () => { const body = pm.response.json(); pm.expect(body.success).to.eql(false); pm.expect(body.error).to.be.a('string'); });",
+                  "pm.test('Error message', () => pm.expect(pm.response.json().error).to.eql(\"Cannot change status from delivered to pending\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/66a1f0c2a4b3c2d1e0f00204/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"pending\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Mine: price is too low (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('success is false, with an error message', () => { const body = pm.response.json(); pm.expect(body.success).to.eql(false); pm.expect(body.error).to.be.a('string'); });",
+                  "pm.test('Error message', () => pm.expect(pm.response.json().error).to.eql(\"MenuItem validation failed: price: Price must be at least 0.5\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/menu-items",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Water\",\n  \"price\": 0.1,\n  \"restaurant\": \"66a1f0c2a4b3c2d1e0f00001\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Mine: phone already used (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('success is false, with an error message', () => { const body = pm.response.json(); pm.expect(body.success).to.eql(false); pm.expect(body.error).to.be.a('string'); });",
+                  "pm.test('Error message', () => pm.expect(pm.response.json().error).to.eql(\"Phone already exists\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/drivers",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Copy\",\n  \"phone\": \"097111222\",\n  \"vehicle\": \"car\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Mine: delete a driver with an active order (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('success is false, with an error message', () => { const body = pm.response.json(); pm.expect(body.success).to.eql(false); pm.expect(body.error).to.be.a('string'); });",
+                  "pm.test('Error message', () => pm.expect(pm.response.json().error).to.eql(\"This driver still has an active order\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/drivers/66a1f0c2a4b3c2d1e0f00402"
+          },
+          "response": []
+        },
+        {
+          "name": "Mine: delete a preparing order (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+                  "pm.test('success is false, with an error message', () => { const body = pm.response.json(); pm.expect(body.success).to.eql(false); pm.expect(body.error).to.be.a('string'); });",
+                  "pm.test('Error message', () => pm.expect(pm.response.json().error).to.eql(\"Only pending or cancelled orders can be deleted\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/orders/66a1f0c2a4b3c2d1e0f00202"
+          },
+          "response": []
+        },
+        {
+          "name": "Mine: no order has this id (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+                  "pm.test('success is false, with an error message', () => { const body = pm.response.json(); pm.expect(body.success).to.eql(false); pm.expect(body.error).to.be.a('string'); });",
+                  "pm.test('Error message', () => pm.expect(pm.response.json().error).to.eql(\"Order not found\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/orders/66a1f0c2a4b3c2d1e0f09999"
+          },
+          "response": []
+        },
+        {
+          "name": "Mine: unknown route (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+                  "pm.test('success is false, with an error message', () => { const body = pm.response.json(); pm.expect(body.success).to.eql(false); pm.expect(body.error).to.be.a('string'); });",
+                  "pm.test('Error message', () => pm.expect(pm.response.json().error).to.eql(\"Route not found\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/pizzas"
           },
           "response": []
         }

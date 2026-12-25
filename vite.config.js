@@ -9,6 +9,17 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        entryFileNames: 'assets/app.js',
+        chunkFileNames: 'assets/[name].js',
+        assetFileNames: (asset) => asset.name?.endsWith('.css')
+          ? 'assets/app.css'
+          : 'assets/[name][extname]',
+      },
+    },
+  },
   server: {
     proxy: {
       '/api': {
